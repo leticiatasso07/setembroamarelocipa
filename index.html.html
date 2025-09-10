@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Clique da Esperança</title>
+
+<!-- Fonte estilosa -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--overlay1: rgba(255,210,77,0.45);
+--overlay2: rgba(46,125,50,0.45);
+}
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:32px;
+color:#222;
+background: linear-gradient(var(--overlay1), var(--overlay2)),
+url('imagens/bg1.jpg') no-repeat center/cover;
+transition: background-image 0.8s ease-in-out;
+}
+.container{
+max-width:780px;
+width:100%;
+background:rgba(255,255,255,0.92);
+border-radius:16px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+padding:30px;
+text-align:center;
+}
+h1{margin:0 0 10px;font-size:2rem;color:#2e7d32;}
+.message{
+min-height:160px;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:26px;
+border-radius:12px;
+background: linear-gradient(180deg,#fff,#fff8e1);
+font-size:1.6rem;
+line-height:1.6;
+font-weight:600;
+font-family:'Dancing Script', cursive;
+margin:24px 0;
+}
+button{
+background:#ffd24d;
+border:none;
+padding:14px 20px;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+font-size:1rem;
+color:#000;
+box-shadow:0 6px 12px rgba(0,0,0,0.15);
+transition: all 0.2s;
+}
+button:hover{background:#ffca2c;transform:scale(1.05)}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>Clique da Esperança</h1>
+<div id="message" class="message">Clique em "Receber mensagem" para começar 🌻</div>
+<button id="newBtn">Receber mensagem</button>
+</main>
+
+<script>
+const messages = [
+"Você é mais forte do que imagina 🌟 O mundo precisa do seu brilho e da sua presença.",
+"Respire fundo... cada novo dia traz uma nova chance de recomeçar e acreditar em si mesmo.",
+"Mesmo em meio à tempestade, o sol sempre encontra um jeito de brilhar novamente.",
+"Você é importante, sua vida tem valor e você merece cuidado, amor e esperança.",
+"Pequenos passos também são conquistas. Caminhe no seu ritmo, mas nunca desista."
+];
+
+const backgrounds = [
+"imagens/bg1.jpg",
+"imagens/bg2.jpg",
+"imagens/bg3.jpg",
+"imagens/bg4.jpg",
+"imagens/bg5.jpg"
+];
+
+const msgEl = document.getElementById('message');
+const btn = document.getElementById('newBtn');
+let lastIndex = -1;
+
+btn.addEventListener('click', () => {
+let idx;
+do { idx = Math.floor(Math.random()*messages.length); }
+while(idx === lastIndex);
+lastIndex = idx;
+
+// troca a frase
+msgEl.textContent = messages[idx];
+
+// troca o fundo
+document.body.style.background =
+`linear-gradient(rgba(255,210,77,0.45), rgba(46,125,50,0.45)), url('${backgrounds[idx]}') no-repeat center/cover`;
+});
+</script>
+</body>
+</html>
